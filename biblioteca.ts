@@ -22,7 +22,9 @@ function mostrarLibros(): void {
 
 
 function buscarLibro(titulo: string): Libro | undefined {
-  
+  return libros.find(
+    (libro) => libro.titulo.toLowerCase() === titulo.toLowerCase()
+  );
 }
 
 
