@@ -17,6 +17,10 @@ let prestamosActivos = 0;
 
 
 function mostrarLibros(): void {
+    for (const libro of libros) {
+    const estado = libro.disponible ? "Disponible" : "Prestado";
+    console.log(`${libro.id}. ${libro.titulo} - ${libro.autor} (${estado})`);
+  }
   
 }
 
