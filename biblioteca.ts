@@ -27,7 +27,26 @@ function buscarLibro(titulo: string): Libro | undefined {
 
 
 function prestarLibro(id: number): void {
-  
+  const libro = libros.find((libro) => libro.id === id);
+
+  if (!libro) {
+    console.log("El libro no existe.");
+    return;
+  }
+
+  if (!libro.disponible) {
+    console.log(`"${libro.titulo}" no está disponible.`);
+    return;
+  }
+
+  if (prestamosActivos >= LIMITE_PRESTAMOS) {
+    console.log("Se ha alcanzado el límite de préstamos.");
+    return;
+  }
+
+  libro.disponible = false;
+  prestamosActivos++;
+  console.log(`Has cogido prestado "${libro.titulo}".`);
 }
 
 
