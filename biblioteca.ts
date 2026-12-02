@@ -26,10 +26,19 @@ function mostrarLibros(): void {
 }
 
 
-function buscarLibro(titulo: string): Libro | undefined {
-  return libros.find(
-    (libro) => libro.titulo.toLowerCase() === titulo.toLowerCase()
-  );
+function buscarLibro(texto: string, categoria?: string): Libro | undefined {
+  const busqueda = texto.toLowerCase();
+
+  return libros.find((libro) => {
+    const coincideTexto =
+      libro.titulo.toLowerCase().includes(busqueda) ||
+      libro.autor.toLowerCase().includes(busqueda);
+
+    const coincideCategoria =
+      !categoria || libro.categoria.toLowerCase() === categoria.toLowerCase();
+
+    return coincideTexto && coincideCategoria;
+  });
 }
 
 
