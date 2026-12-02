@@ -6,7 +6,7 @@ interface Libro {
   categoria: string;
 }
 
-const LIMITE_PRESTAMOS = 3;
+const LIMITE_PRESTAMOS = 5;
 
 const libros: Libro[] = [
   { id: 1, titulo: "El Hobbit", autor: "Tolkien", disponible: true, categoria: "Fantasía" },
@@ -37,23 +37,23 @@ function prestarLibro(id: number): void {
   const libro = libros.find((libro) => libro.id === id);
 
   if (!libro) {
-    console.log("El libro no existe.");
+    console.log(`Error: no existe ningún libro con el ID ${id}.`);
     return;
   }
 
   if (!libro.disponible) {
-    console.log(`"${libro.titulo}" no está disponible.`);
+    console.log(`Error: "${libro.titulo}" ya está prestado y no se puede prestar hasta que lo devuelvan.`);
     return;
   }
 
   if (prestamosActivos >= LIMITE_PRESTAMOS) {
-    console.log("Se ha alcanzado el límite de préstamos.");
+    console.log(`Error: se ha alcanzado el límite de ${LIMITE_PRESTAMOS} préstamos. Devuelve algún libro antes de pedir otro.`);
     return;
   }
 
   libro.disponible = false;
   prestamosActivos++;
-  console.log(`Has cogido prestado "${libro.titulo}".`);
+  console.log(`Has cogido prestado "${libro.titulo}". Préstamos activos: ${prestamosActivos}/${LIMITE_PRESTAMOS}.`);
 }
 
 
