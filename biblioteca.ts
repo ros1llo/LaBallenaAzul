@@ -11,7 +11,7 @@ const LIMITE_PRESTAMOS = 5;
 const libros: Libro[] = [
   { id: 1, titulo: "El Hobbit", autor: "Tolkien", disponible: true, categoria: "Fantasía" },
   { id: 2, titulo: "Dune", autor: "Frank Herbert", disponible: true, categoria: "Ciencia ficción" },
-  { id: 3, titulo: "1984", autor: "George Orwell", disponible: false, categoria: "Distopía" }
+  { id: 3, titulo: "1984", autor: "George Orwell", disponible: false, categoria: "Drama" }
 ];
 
 let prestamosActivos = 0;
