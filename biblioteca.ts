@@ -85,3 +85,13 @@ function devolverLibro(id: number): void {
   }
   console.log(`Has devuelto "${libro.titulo}".`);
 }
+
+function agregarLibro(titulo: string, autor: string, categoria: string): void {  
+  const yaExiste = libros.some(    (libro) => libro.titulo.toLowerCase() === titulo.toLowerCase()  );   
+  if (yaExiste) {    
+    console.log(`Error: ya existe un libro con el título "${titulo}".`);    
+    
+  return;  }   
+  const nuevoId = libros.length > 0 ? Math.max(...libros.map((libro) => libro.id)) + 1 : 1;   
+  libros.push({ id: nuevoId, titulo, autor, disponible: true, categoria });  
+  console.log(`Libro "${titulo}" añadido correctamente con el ID ${nuevoId}.`);}
